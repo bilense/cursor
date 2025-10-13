@@ -1,0 +1,55 @@
+# Endüstriyel AI Kamera Sistemi Konfigürasyonu
+
+# Kamera Ayarları
+cameras:
+  camera_1:
+    rtsp_url: "rtsp://admin:password@192.168.1.100:554/stream1"
+    enabled: true
+    roi: [100, 100, 400, 300]  # [x, y, width, height]
+  camera_2:
+    rtsp_url: "rtsp://admin:password@192.168.1.101:554/stream1"
+    enabled: false
+    roi: [50, 50, 300, 200]
+  camera_3:
+    rtsp_url: "rtsp://admin:password@192.168.1.102:554/stream1"
+    enabled: false
+    roi: [0, 0, 200, 150]
+  camera_4:
+    rtsp_url: "rtsp://admin:password@192.168.1.103:554/stream1"
+    enabled: false
+    roi: [0, 0, 200, 150]
+
+# AI Model Ayarları
+ai_models:
+  object_detection:
+    model_path: "yolov8n.pt"
+    confidence_threshold: 0.5
+    enabled: true
+  anomaly_detection:
+    model_path: "anomaly_model.pkl"
+    threshold: 0.8
+    enabled: true
+  classification:
+    model_path: "classification_model.pkl"
+    classes: ["defective", "normal", "warning"]
+    enabled: true
+
+# Sistem Ayarları
+system:
+  cycle_time: 5.0  # saniye
+  max_cameras: 4
+  gpu_device: 0  # NVIDIA GPU device ID
+  log_level: "INFO"
+  save_detections: true
+  output_directory: "./detections"
+
+# Bildirim Ayarları
+notifications:
+  enabled: true
+  types: ["email", "sound", "log"]
+  email:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    username: "your_email@gmail.com"
+    password: "your_password"
+    recipients: ["admin@company.com"]
