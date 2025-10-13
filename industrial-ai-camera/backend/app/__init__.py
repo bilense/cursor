@@ -1,0 +1,1 @@
+# Industrial AI Camera System - Backend Application
