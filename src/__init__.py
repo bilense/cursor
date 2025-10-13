@@ -1,0 +1,1 @@
+# Endüstriyel AI Kamera Sistemi
