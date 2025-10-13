@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  ai-camera:
+    build: .
+    image: industrial-ai-camera:latest
+    container_name: ai-camera-system
+    
+    # GPU support (NVIDIA Docker runtime gerekli)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    
+    ports:
+      - "8000:8000"
+    
+    volumes:
+      # Data persistence
+      - ./data/screenshots:/app/data/screenshots
+      - ./data/logs:/app/data/logs
+      - ./ai_models:/app/ai_models
+      
+      # Config (optional)
+      # - ./config.env:/app/.env
+    
+    environment:
+      - DEVICE=cuda
+      - HOST=0.0.0.0
+      - PORT=8000
+      - LOG_LEVEL=INFO
+    
+    # Network mode for RTSP access
+    network_mode: "host"
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Logging
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/system/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+# Volumes
+volumes:
+  screenshots:
+    driver: local
+  logs:
+    driver: local
+  models:
+    driver: local
