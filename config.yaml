@@ -1,0 +1,89 @@
+# Endüstriyel AI Kamera Sistemi - Konfigürasyon Dosyası
+
+# Kamera Ayarları
+cameras:
+  - id: 1
+    name: "Kamera 1"
+    rtsp_url: "rtsp://admin:password@192.168.1.100:554/stream1"
+    enabled: false
+    roi:
+      x: 0
+      y: 0
+      width: 640
+      height: 480
+  
+  - id: 2
+    name: "Kamera 2"
+    rtsp_url: "rtsp://admin:password@192.168.1.101:554/stream1"
+    enabled: false
+    roi:
+      x: 0
+      y: 0
+      width: 640
+      height: 480
+
+# AI Modeli Ayarları
+ai:
+  detection_model: "yolov8n.pt"        # Nesne tespit modeli (yolov8n.pt, yolov8s.pt, yolov8m.pt)
+  classification_model: "resnet50"      # Sınıflandırma modeli (resnet50, mobilenet)
+  anomaly_threshold: 0.7               # Anomali tespit eşiği (0.0-1.0)
+  confidence_threshold: 0.5            # Güven eşiği (0.0-1.0)
+  use_cuda: true                       # GPU kullanımı
+  device: "cuda:0"                     # Cihaz (cuda:0, cpu)
+  mixed_precision: true                # FP16 kullanımı (GTX 1650 Ti için önerilen)
+
+# Sistem Ayarları
+system:
+  max_cameras: 4                       # Maksimum kamera sayısı
+  cycle_time: 5                        # Varsayılan cycle süresi (saniye)
+  screenshot_path: "data/screenshots"   # Ekran görüntüsü kayıt yolu
+  log_path: "data/logs"                # Log dosyası yolu
+  model_path: "models"                 # AI model dosyaları yolu
+  auto_cleanup: true                   # Otomatik temizlik
+  cleanup_days: 7                      # Eski dosyaları temizleme süresi (gün)
+
+# Performans Ayarları
+performance:
+  batch_size: 1                        # İşlem batch boyutu (GTX 1650 Ti için 1 önerilen)
+  num_workers: 2                       # Thread sayısı
+  pin_memory: true                     # Bellek sabitleme
+  non_blocking: true                   # Asenkron GPU transfer
+  benchmark_mode: true                 # cuDNN benchmark modu
+
+# Ağ Ayarları
+network:
+  connection_timeout: 10               # RTSP bağlantı zaman aşımı (saniye)
+  read_timeout: 5                      # Okuma zaman aşımı (saniye)
+  retry_count: 3                       # Bağlantı yeniden deneme sayısı
+  buffer_size: 1                       # Video buffer boyutu (düşük gecikme için)
+
+# Bildirim Ayarları
+notifications:
+  enabled: true                        # Bildirim sistemi
+  max_active: 50                       # Maksimum aktif bildirim sayısı
+  auto_dismiss: true                   # Otomatik kapatma
+  dismiss_after: 30                    # Otomatik kapatma süresi (saniye)
+  database_cleanup_days: 30            # Veritabanı temizlik süresi (gün)
+
+# Debug Ayarları
+debug:
+  enabled: false                       # Debug modu
+  log_level: "INFO"                    # Log seviyesi (DEBUG, INFO, WARNING, ERROR)
+  verbose_output: false                # Detaylı çıktı
+  save_debug_images: false             # Debug görüntülerini kaydet
+
+# GPU Optimizasyon Ayarları (GTX 1650 Ti için)
+gpu_optimization:
+  memory_fraction: 0.8                 # GPU bellek kullanım oranı (%80)
+  allow_growth: true                   # Dinamik bellek büyümesi
+  force_gpu_resync: false              # GPU senkronizasyonu zorla
+  optimize_for_inference: true         # Inference optimizasyonu
+  use_tensorrt: false                  # TensorRT kullanımı (gelişmiş)
+
+# Güvenlik Ayarları
+security:
+  enable_ssl: false                    # SSL/TLS şifreleme
+  ssl_cert_path: ""                    # SSL sertifika yolu
+  ssl_key_path: ""                     # SSL anahtar yolu
+  max_login_attempts: 5                # Maksimum giriş denemesi
+  session_timeout: 3600                # Oturum zaman aşımı (saniye)
